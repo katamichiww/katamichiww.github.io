@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Cowork Training Singapore | ANCHR AI Labs</title>
+  <meta name="description" content="Singapore's Claude Cowork & Claude Code Training Specialist. Set your team up and running in half a day.">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #1a1a26;
+      --accent: #6ee7b7;
+      --accent2: #818cf8;
+      --text: #f0f0f8;
+      --muted: #8888aa;
+      --border: rgba(110,231,183,0.15);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--accent); letter-spacing: -0.02em; }
+    .logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #0a0a0f;
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      text-decoration: none; font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.85rem; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(110,231,183,0.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(129,140,248,0.06) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(rgba(110,231,183,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(110,231,183,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(110,231,183,0.1); border: 1px solid var(--border);
+      color: var(--accent); padding: 0.4rem 1rem; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    h1.hero-title {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1.hero-title em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      margin-top: 1.5rem; font-size: 1.2rem;
+      color: var(--muted); max-width: 560px;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0a0a0f;
+      padding: 0.85rem 2rem; border-radius: 50px;
+      text-decoration: none; font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1rem; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(110,231,183,0.3); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      text-decoration: none; font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.15); transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stat-item { }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* SECTION BASE */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); margin-top: 0.8rem; max-width: 520px; font-size: 1.05rem; }
+
+    /* HUB & SPOKE */
+    .hub-section { background: var(--surface); }
+    .hub-intro { max-width: 700px; margin-bottom: 4rem; }
+    .spoke-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .spoke-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      text-decoration: none; color: inherit;
+      transition: all 0.3s; display: block;
+      position: relative; overflow: hidden;
+    }
+    .spoke-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(110,231,183,0.05), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .spoke-card:hover { transform: translateY(-4px); border-color: rgba(110,231,183,0.4); }
+    .spoke-card:hover::before { opacity: 1; }
+    .spoke-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(110,231,183,0.1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .spoke-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .spoke-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .spoke-arrow {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      color: var(--accent); font-size: 0.85rem; font-weight: 600;
+      margin-top: 1.2rem;
+    }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .why-visual {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem; position: relative;
+    }
+    .why-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .why-item:last-child { margin-bottom: 0; }
+    .why-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); margin-top: 0.5rem; flex-shrink: 0;
+    }
+    .why-item-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.3rem; }
+    .why-item-text { color: var(--muted); font-size: 0.95rem; }
+    .why-quote {
+      background: rgba(110,231,183,0.06); border-left: 3px solid var(--accent);
+      padding: 1.2rem 1.5rem; border-radius: 0 12px 12px 0;
+      font-size: 1.05rem; font-style: italic; color: var(--text);
+      margin-top: 1.5rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section { background: var(--surface); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .testi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+    }
+    .testi-stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-text { color: var(--text); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; color: #0a0a0f;
+    }
+    .testi-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+    .testi-role { color: var(--muted); font-size: 0.8rem; }
+
+    /* CTA BAND */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(110,231,183,0.12), rgba(129,140,248,0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 4rem;
+      text-align: center; max-width: 700px; margin: 0 auto;
+    }
+    .cta-band h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; margin-bottom: 1rem; }
+    .cta-band p { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 3rem 5%; text-align: center;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media(max-width: 768px) {
+      .nav-links { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .cta-band { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ANCHR<span> AI Labs</span></div>
+  <ul class="nav-links">
+    <li><a href="cowork-workshop.html">Workshop</a></li>
+    <li><a href="team-training.html">Teams</a></li>
+    <li><a href="code-training.html">Claude Code</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="results.html">Results</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Singapore's #1 Claude Cowork Trainer</div>
+    <h1 class="hero-title">Your Team, Using AI<br><em>By End of Day.</em></h1>
+    <p class="hero-sub">Singapore's specialist in Claude Cowork & Claude Code training for non-technical professionals. No coding. No confusion. Real results.</p>
+    <div class="hero-actions">
+      <a href="cowork-workshop.html" class="btn-primary">Explore Workshops →</a>
+      <a href="results.html" class="btn-secondary">See Results</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Professionals Trained</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">½ Day</div>
+        <div class="stat-label">To Get Your Team Running</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Coding Experience Needed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB & SPOKE NAV -->
+<section class="hub-section">
+  <div class="hub-intro">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Everything You Need to Go AI-Native</h2>
+    <p class="section-sub">From solo professionals to full enterprise teams — we have a training path designed for you.</p>
+  </div>
+  <div class="spoke-grid">
+    <a href="cowork-workshop.html" class="spoke-card">
+      <div class="spoke-icon">🖥️</div>
+      <h3>Claude Cowork Workshop</h3>
+      <p>Half-day hands-on workshop. Set up Claude Cowork and complete your first real work task — before you leave the room.</p>
+      <div class="spoke-arrow">Learn more →</div>
+    </a>
+    <a href="team-training.html" class="spoke-card">
+      <div class="spoke-icon">👥</div>
+      <h3>Team Training (B2B)</h3>
+      <p>Your whole team, AI-ready by end of day. We come to you, customise to your workflows, and leave you with a system that sticks.</p>
+      <div class="spoke-arrow">Learn more →</div>
+    </a>
+    <a href="code-training.html" class="spoke-card">
+      <div class="spoke-icon">⚡</div>
+      <h3>Claude Code Training</h3>
+      <p>Build apps, automate tasks, and create workflows — without a single line of code. For non-technical professionals ready to go further.</p>
+      <div class="spoke-arrow">Learn more →</div>
+    </a>
+    <a href="results.html" class="spoke-card">
+      <div class="spoke-icon">📊</div>
+      <h3>Case Studies & Results</h3>
+      <p>Real teams. Real results. See how Singapore companies are saving hours every week with Claude Cowork.</p>
+      <div class="spoke-arrow">See results →</div>
+    </a>
+    <a href="about.html" class="spoke-card">
+      <div class="spoke-icon">🧠</div>
+      <h3>About ANCHR AI Labs</h3>
+      <p>Singapore's most dedicated Claude Cowork trainer. Meet the team and learn why we're the trusted choice for professionals and enterprises.</p>
+      <div class="spoke-arrow">Meet us →</div>
+    </a>
+  </div>
+</section>
+
+<!-- WHY SECTION -->
+<section>
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why ANCHR</div>
+      <h2 class="section-title">From Chatbot to Colleague</h2>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Most AI training teaches you to type better prompts. We teach you how to actually delegate work to AI — and get it done.</p>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-item-title">Singapore-first, locally relevant</div>
+          <div class="why-item-text">Examples, workflows, and case studies from Singapore SMEs and corporates — not generic US examples.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-item-title">Non-technical focus</div>
+          <div class="why-item-text">Designed for professionals in their 30s–60s. No jargon, no coding, no intimidation. Just results.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-item-title">Real work, done on the day</div>
+          <div class="why-item-text">Every workshop ends with participants completing an actual task from their own job. You leave with proof it works.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-item-title">Before ANCHR Training</div>
+          <div class="why-item-text">Copy-pasting into ChatGPT. Getting mediocre outputs. Wondering if AI is "really" for you.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot" style="background:var(--accent2)"></div>
+        <div>
+          <div class="why-item-title">After ANCHR Training</div>
+          <div class="why-item-text">Delegating full tasks to Claude Cowork. Saving 2–5 hours a week. Showing colleagues what's possible.</div>
+        </div>
+      </div>
+      <div class="why-quote">
+        "The first AI tool that works while you're in a meeting."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-label">What People Say</div>
+  <h2 class="section-title">Trusted by Singapore Professionals</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I came in thinking AI was for tech people. I left having automated my weekly report. That alone saves me 3 hours every Friday."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SL</div>
+        <div>
+          <div class="testi-name">Sarah L.</div>
+          <div class="testi-role">Operations Manager, Singapore SME</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Wan Wei's training is different. She doesn't teach theory — she sits with you and makes sure something real gets done before you walk out."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RK</div>
+        <div>
+          <div class="testi-name">Raj K.</div>
+          <div class="testi-role">Director, Regional Consultancy</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"We sent 12 people through the team training. Within a week, half of them were independently using Claude Cowork on their own projects."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MT</div>
+        <div>
+          <div class="testi-name">Michelle T.</div>
+          <div class="testi-role">L&D Lead, Tech Corporate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="book" style="background: var(--bg);">
+  <div class="cta-band">
+    <h2>Ready to Go AI-Native?</h2>
+    <p>Join hundreds of Singapore professionals who've already made the shift. Book your workshop or team training today.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="cowork-workshop.html" class="btn-primary">Book a Workshop</a>
+      <a href="team-training.html" class="btn-secondary">Enquire for Teams</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ANCHR AI Labs · Singapore's Claude Cowork Training Specialist · <a href="mailto:ayu@anchrlabs.com">ayu@anchrlabs.com</a></p>
+</footer>
+
+</body>
+</html>

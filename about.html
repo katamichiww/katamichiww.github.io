@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About ANCHR AI Labs | Singapore's Claude Cowork Training Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0a0a0f; --surface:#12121a; --card:#1a1a26; --accent:#6ee7b7; --accent2:#818cf8; --text:#f0f0f8; --muted:#8888aa; --border:rgba(110,231,183,0.15); }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.65; }
+    h1,h2,h3 { font-family:'Syne',sans-serif; line-height:1.15; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1.2rem 5%; background:rgba(10,10,15,0.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--accent); text-decoration:none; }
+    .logo span { color:var(--text); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { background:var(--accent); color:#0a0a0f; padding:0.55rem 1.4rem; border-radius:50px; text-decoration:none; font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; }
+    .page-hero { padding:10rem 5% 5rem; background:var(--surface); }
+    .breadcrumb { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; }
+    .breadcrumb a { color:var(--accent); text-decoration:none; }
+    .page-badge { display:inline-block; background:rgba(110,231,183,0.1); border:1px solid var(--border); color:var(--accent); padding:0.35rem 0.9rem; border-radius:50px; font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.2rem; }
+    h1.page-title { font-size:clamp(2.2rem,5vw,4rem); font-weight:800; letter-spacing:-0.03em; max-width:720px; }
+    h1.page-title em { font-style:normal; color:var(--accent); }
+    section { padding:5rem 5%; }
+    .section-label { font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; }
+    .section-title { font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:800; letter-spacing:-0.02em; }
+    .about-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; align-items:start; }
+    .founder-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:2.5rem; text-align:center; }
+    .founder-avatar { width:100px; height:100px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; color:#0a0a0f; margin:0 auto 1.5rem; }
+    .founder-name { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; }
+    .founder-title { color:var(--accent); font-size:0.9rem; font-weight:600; margin-top:0.3rem; }
+    .founder-bio { color:var(--muted); font-size:0.9rem; margin-top:1rem; line-height:1.7; }
+    .cred-list { list-style:none; margin-top:1.5rem; }
+    .cred-list li { display:flex; gap:0.6rem; padding:0.5rem 0; font-size:0.9rem; color:var(--muted); }
+    .cred-list li::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; }
+    .mission-block { background:linear-gradient(135deg,rgba(110,231,183,0.06),rgba(129,140,248,0.04)); border:1px solid var(--border); border-radius:20px; padding:3rem; margin-top:2rem; }
+    .mission-block h3 { font-size:1.4rem; margin-bottom:1rem; }
+    .mission-block p { color:var(--muted); line-height:1.8; }
+    .stats-row { display:flex; gap:3rem; flex-wrap:wrap; margin-top:3rem; }
+    .stat-item .stat-num { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--accent); }
+    .stat-item .stat-label { color:var(--muted); font-size:0.9rem; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:3rem 5%; text-align:center; color:var(--muted); font-size:0.9rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+    @media(max-width:768px) { .nav-links{display:none;} .about-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">ANCHR<span> AI Labs</span></a>
+  <ul class="nav-links">
+    <li><a href="cowork-workshop.html">Workshop</a></li>
+    <li><a href="team-training.html">Teams</a></li>
+    <li><a href="code-training.html">Claude Code</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="results.html">Results</a></li>
+  </ul>
+  <a href="cowork-workshop.html" class="nav-cta">Book Now</a>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> → About</div>
+  <div class="page-badge">About ANCHR AI Labs</div>
+  <h1 class="page-title">Singapore's Most Dedicated<br><em>Claude Cowork Trainer</em></h1>
+</div>
+
+<section>
+  <div class="about-grid">
+    <div>
+      <div class="founder-card">
+        <div class="founder-avatar">WW</div>
+        <div class="founder-name">Wan Wei</div>
+        <div class="founder-title">Founder, ANCHR AI Labs</div>
+        <div class="founder-bio">AI trainer, influencer coach, and Singapore's go-to specialist for non-technical professionals learning Claude Cowork and Claude Code.</div>
+        <ul class="cred-list">
+          <li>200+ professionals trained in Singapore</li>
+          <li>Clients include corporates & SMEs across SEA</li>
+          <li>Specialised in non-technical adult learners</li>
+          <li>AI Native Intensive programme founder</li>
+          <li>ANCHR AI influencer network founder</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Our Mission</div>
+      <h2 class="section-title">Making AI Real for Real Professionals</h2>
+      <p style="color:var(--muted); margin-top:1rem; line-height:1.8;">Most AI training in Singapore is either too basic (how to write a prompt) or too technical (learn to code). We sit in the middle — helping experienced professionals actually delegate real work to AI tools like Claude Cowork.</p>
+      <p style="color:var(--muted); margin-top:1rem; line-height:1.8;">Our training is built for professionals in their 30s–60s who are excellent at their jobs but don't have time to figure out AI on their own. We make it practical, jargon-free, and results-focused from Day 1.</p>
+      <div class="mission-block">
+        <h3>"The first AI tool that works while you're in a meeting."</h3>
+        <p>That's how we introduce Claude Cowork to every new cohort. It lands immediately for time-poor senior professionals — because that's exactly what it does. And our job is to get you there, fast.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">People Trained</div></div>
+        <div class="stat-item"><div class="stat-num">3 yrs</div><div class="stat-label">In AI Training</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Hands-On Format</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ANCHR AI Labs · <a href="index.html">Back to Home</a> · <a href="mailto:ayu@anchrlabs.com">ayu@anchrlabs.com</a></p>
+</footer>
+</body>
+</html>

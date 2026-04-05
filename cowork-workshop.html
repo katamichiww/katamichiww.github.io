@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Cowork Workshop Singapore | ANCHR AI Labs</title>
+  <meta name="description" content="Claude Cowork Workshop Singapore — Set Up & Running in Half a Day. Hands-on training for non-technical professionals.">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f; --surface: #12121a; --card: #1a1a26;
+      --accent: #6ee7b7; --accent2: #818cf8; --text: #f0f0f8;
+      --muted: #8888aa; --border: rgba(110,231,183,0.15);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.65; }
+    h1,h2,h3,h4 { font-family:'Syne',sans-serif; line-height:1.15; }
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.2rem 5%; background:rgba(10,10,15,0.85); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--accent); text-decoration:none; }
+    .logo span { color:var(--text); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { background:var(--accent); color:#0a0a0f; padding:0.55rem 1.4rem; border-radius:50px; text-decoration:none; font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; }
+    .page-hero { padding: 10rem 5% 5rem; background: var(--surface); }
+    .breadcrumb { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; }
+    .breadcrumb a { color:var(--accent); text-decoration:none; }
+    .page-badge { display:inline-block; background:rgba(110,231,183,0.1); border:1px solid var(--border); color:var(--accent); padding:0.35rem 0.9rem; border-radius:50px; font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.2rem; }
+    h1.page-title { font-size: clamp(2.2rem, 5vw, 4rem); font-weight:800; letter-spacing:-0.03em; max-width:720px; }
+    h1.page-title em { font-style:normal; color:var(--accent); }
+    .page-sub { color:var(--muted); font-size:1.1rem; max-width:560px; margin-top:1rem; font-weight:300; }
+    .page-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+    .btn-primary { background:var(--accent); color:#0a0a0f; padding:0.85rem 2rem; border-radius:50px; text-decoration:none; font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; transition:all 0.2s; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(110,231,183,0.3); }
+    .btn-secondary { background:transparent; color:var(--text); padding:0.85rem 2rem; border-radius:50px; text-decoration:none; font-family:'Syne',sans-serif; font-weight:600; font-size:1rem; border:1px solid rgba(255,255,255,0.15); transition:all 0.2s; }
+    .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+    section { padding:5rem 5%; }
+    .section-label { font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; }
+    .section-title { font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:800; letter-spacing:-0.02em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .agenda-block { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2.5rem; }
+    .agenda-item { display:flex; gap:1.5rem; padding:1.2rem 0; border-bottom:1px solid var(--border); }
+    .agenda-item:last-child { border-bottom:none; }
+    .agenda-time { font-family:'Syne',sans-serif; font-weight:700; color:var(--accent); font-size:0.85rem; white-space:nowrap; min-width:60px; }
+    .agenda-content h4 { font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem; }
+    .agenda-content p { color:var(--muted); font-size:0.9rem; }
+    .outcomes-list { list-style:none; }
+    .outcomes-list li { display:flex; gap:0.8rem; padding:0.8rem 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.95rem; }
+    .outcomes-list li::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; }
+    .pricing-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2.5rem; margin-top:2rem; }
+    .price-tag { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--accent); }
+    .price-note { color:var(--muted); font-size:0.9rem; margin-top:0.3rem; }
+    .faq-item { border-bottom:1px solid var(--border); padding:1.5rem 0; }
+    .faq-q { font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.5rem; }
+    .faq-a { color:var(--muted); font-size:0.95rem; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:3rem 5%; text-align:center; color:var(--muted); font-size:0.9rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+    @media(max-width:768px) { .nav-links { display:none; } .two-col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">ANCHR<span> AI Labs</span></a>
+  <ul class="nav-links">
+    <li><a href="cowork-workshop.html">Workshop</a></li>
+    <li><a href="team-training.html">Teams</a></li>
+    <li><a href="code-training.html">Claude Code</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="results.html">Results</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Now</a>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> → Claude Cowork Workshop</div>
+  <div class="page-badge">B2C · Public Workshop</div>
+  <h1 class="page-title">Claude Cowork Workshop Singapore —<br><em>Set Up & Running in Half a Day</em></h1>
+  <p class="page-sub">A hands-on, half-day workshop where you set up Claude Cowork, learn the system, and complete your first real work task — before you leave the room.</p>
+  <div class="page-actions">
+    <a href="#book" class="btn-primary">Reserve Your Seat →</a>
+    <a href="#agenda" class="btn-secondary">See the Agenda</a>
+  </div>
+</div>
+
+<section id="agenda" style="background:var(--bg);">
+  <div class="two-col">
+    <div>
+      <div class="section-label">Workshop Agenda</div>
+      <h2 class="section-title">What Happens on the Day</h2>
+      <p style="color:var(--muted); margin-top:0.8rem; margin-bottom:2rem;">4 hours. Hands-on throughout. You leave with Claude Cowork set up and working for your job.</p>
+      <div class="agenda-block">
+        <div class="agenda-item">
+          <div class="agenda-time">15 min</div>
+          <div class="agenda-content"><h4>Mindset Shift</h4><p>"From chatbot to colleague" — why this is different from ChatGPT</p></div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">20 min</div>
+          <div class="agenda-content"><h4>Live Demo</h4><p>One dramatic before/after task — you'll see hours of work done in minutes</p></div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">30 min</div>
+          <div class="agenda-content"><h4>Setup & Installation</h4><p>We install Claude Cowork on your laptop together, step by step</p></div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">60 min</div>
+          <div class="agenda-content"><h4>Your First Real Task</h4><p>Each person picks a real task from their own work and completes it using Cowork</p></div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">30 min</div>
+          <div class="agenda-content"><h4>Prompting for Results</h4><p>Learn how to write task prompts that get near-final quality outputs</p></div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">25 min</div>
+          <div class="agenda-content"><h4>Q&A + "What Would You Delegate?"</h4><p>Map out your personal delegation list and leave with a 30-day plan</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">What You'll Walk Away With</div>
+      <h2 class="section-title">Your Outcomes</h2>
+      <ul class="outcomes-list" style="margin-top:1.5rem;">
+        <li>Claude Cowork installed and configured on your device</li>
+        <li>One real work task already completed using Cowork</li>
+        <li>A personal "delegation list" of tasks you can hand to AI</li>
+        <li>Confidence to use Cowork independently from Day 1</li>
+        <li>Access to ANCHR's Cowork prompt library (20+ templates)</li>
+        <li>30-day follow-up support via WhatsApp group</li>
+        <li>Certificate of completion</li>
+      </ul>
+      <div class="pricing-card" id="book">
+        <div class="section-label">Pricing</div>
+        <div class="price-tag">SGD $380</div>
+        <div class="price-note">per person · includes lunch · limited to 12 pax per session</div>
+        <div style="margin-top:1.5rem;">
+          <a href="mailto:ayu@anchrlabs.com?subject=Cowork Workshop Booking" class="btn-primary">Reserve My Seat →</a>
+        </div>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:1rem;">Next session: Monthly in Singapore CBD. Email us for dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Common Questions</h2>
+  <div style="max-width:700px; margin-top:2rem;">
+    <div class="faq-item">
+      <div class="faq-q">Do I need coding experience?</div>
+      <div class="faq-a">Zero. Claude Cowork is designed specifically for non-technical professionals. If you can use email, you can use Cowork.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What do I need to bring?</div>
+      <div class="faq-a">Your laptop (Mac or Windows), a Claude Pro subscription ($20/month), and one real work task you'd like to try automating.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I don't have Claude Pro yet?</div>
+      <div class="faq-a">We'll help you set it up on the day. It takes 5 minutes and costs $20/month USD — less than a business lunch.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this a lecture or hands-on?</div>
+      <div class="faq-a">80% hands-on. You'll be doing real work, not watching slides. We keep the theory to a minimum.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ANCHR AI Labs · <a href="index.html">Back to Home</a> · <a href="mailto:ayu@anchrlabs.com">ayu@anchrlabs.com</a></p>
+</footer>
+</body>
+</html>
