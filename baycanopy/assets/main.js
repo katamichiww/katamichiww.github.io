@@ -1,7 +1,7 @@
 (() => {
   // Keep photography visible when the original public image host is unreachable.
   const photoFallbacks = [
-    ['The_Waterfront', 'https://baycanopy.kimi.page/assets/images/kuching-waterfront-960.webp'],
+    ['The_Waterfront', 'https://kimi-web-img.kimi.ai/img/thumb.wikimedia.org/78ace6f95aad08394fc48da620be3d34954dd867.jpg'],
     ['Bako_National_Park_2006', 'https://kimi-web-img.kimi.ai/img/upload.wikimedia.org/edcb903981e11e24cb7bb36481229f829b9825f1.jpg'],
     ['Gunung_Santubong', 'https://kimi-web-img.kimi.ai/img/thumb.wikimedia.org/a9a3044c236a81e74a69eb6df180cdb954dc8b41.jpg'],
     ['Borneo_rainforest', 'https://kimi-web-img.kimi.ai/img/upload.wikimedia.org/b2f0aa1f5b4f98b1466a441f8621cb9dd8fce787.jpg'],
