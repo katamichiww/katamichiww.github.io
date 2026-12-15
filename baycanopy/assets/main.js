@@ -10,7 +10,11 @@
     ['Marina_Bay_Sands', 'https://kimi-web-img.kimi.ai/img/images.unsplash.com/f4c01d47a894c92d8fddda29fa2ed7dceb4245ce']
   ];
   const fallbackPhoto = (url) => {
-    if (!url || !url.includes('upload.wikimedia.org')) return url;
+    if (!url) return url;
+    if (url.includes('a9a3044c236a81e74a69eb6df180cdb954dc8b41.jpg') || url.includes('Gunung_Santubong')) {
+      return 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gunung_Santubong.jpg?width=1280';
+    }
+    if (!url.includes('upload.wikimedia.org')) return url;
     const match = photoFallbacks.find(([key]) => url.includes(key));
     return match ? match[1] : url;
   };
