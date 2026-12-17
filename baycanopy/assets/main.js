@@ -2,7 +2,7 @@
   // Keep photography visible when the original public image host is unreachable.
   const photoFallbacks = [
     ['The_Waterfront', 'https://kimi-web-img.kimi.ai/img/thumb.wikimedia.org/78ace6f95aad08394fc48da620be3d34954dd867.jpg'],
-    ['Bako_National_Park_2006', 'https://kimi-web-img.kimi.ai/img/upload.wikimedia.org/edcb903981e11e24cb7bb36481229f829b9825f1.jpg'],
+    ['Bako_National_Park_2006', 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bako_National_Park_2006.jpg?width=1280'],
     ['Gunung_Santubong', 'https://kimi-web-img.kimi.ai/img/thumb.wikimedia.org/a9a3044c236a81e74a69eb6df180cdb954dc8b41.jpg'],
     ['Borneo_rainforest', 'https://kimi-web-img.kimi.ai/img/upload.wikimedia.org/b2f0aa1f5b4f98b1466a441f8621cb9dd8fce787.jpg'],
     ['Hotel_Room', 'https://kimi-web-img.kimi.ai/img/plus.unsplash.com/ba563c4635f7f538fb08b06a935114cf1c65f753'],
@@ -13,6 +13,9 @@
     if (!url) return url;
     if (url.includes('a9a3044c236a81e74a69eb6df180cdb954dc8b41.jpg') || url.includes('Gunung_Santubong')) {
       return 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gunung_Santubong.jpg?width=1280';
+    }
+    if (url.includes('edcb903981e11e24cb7bb36481229f829b9825f1.jpg') || url.includes('Bako_National_Park_2006')) {
+      return 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bako_National_Park_2006.jpg?width=1280';
     }
     if (!url.includes('upload.wikimedia.org')) return url;
     const match = photoFallbacks.find(([key]) => url.includes(key));
